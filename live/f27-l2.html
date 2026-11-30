@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>REHAB FIVE ACADEMY · Vorschau</title>
+<style>html,body{margin:0;height:100%;background:#0B1611;color:#FBF1E0;font:300 16px/1.5 system-ui,-apple-system,sans-serif}
+.g{min-height:100%;display:grid;place-items:center;padding:24px}form{width:min(100%,360px)}
+.k{color:#D99129;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem}h1{font-weight:800;text-transform:uppercase;margin:.3em 0 .6em;font-size:1.8rem;line-height:1}
+input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(251,241,224,.25);background:#1F342D;color:inherit;font:inherit}
+button{margin-top:12px;width:100%;padding:12px;border-radius:999px;border:0;background:#D99129;color:#0B1611;font:inherit;font-weight:600;cursor:pointer}
+p{color:rgba(251,241,224,.62);font-size:.85rem}#f{color:#e0765e;min-height:1.4em}</style></head>
+<body><div class="g" id="g" hidden><form id="form"><div class="k">REHAB FIVE ACADEMY</div><h1>Vorschau</h1>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort" autofocus>
+<button>Öffnen</button><p id="f" role="alert"></p><p>Interne Testversion. Nicht weitergeben.</p></form></div>
+<script>(()=>{  // gekapselt: die entschlüsselte Seite läuft im selben Fenster und hat eigene Namen wie D, S, b64
+const D="/d/p/aa3a163d97fc0e6f839714ff2fee8ca8b1297e41.dat",S="EYObtgn7MG7VkQEz8e1ADQ==";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ableiten(pw){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S),iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},true,['decrypt'])}
+async function oeffnen(k){const t=await (await fetch(D,{cache:'no-cache'})).text();const b=b64(t.trim());
+ const x=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+ document.open();document.write(new TextDecoder().decode(x));document.close()}
+(async()=>{const r=sessionStorage.getItem('r5vk');
+ if(r){try{await oeffnen(await crypto.subtle.importKey('raw',b64(r),'AES-GCM',true,['decrypt']));return}catch(e){sessionStorage.removeItem('r5vk')}}
+ document.getElementById('g').hidden=false;
+ document.getElementById('form').onsubmit=async e=>{e.preventDefault();const f=document.getElementById('f');f.textContent='';
+  try{const k=await ableiten(document.getElementById('pw').value);await oeffnen(k);
+   const raw=new Uint8Array(await crypto.subtle.exportKey('raw',k));sessionStorage.setItem('r5vk',btoa(String.fromCharCode(...raw)))}
+  catch(err){f.textContent='Passwort stimmt nicht.'}}})();
+})();</script></body></html>

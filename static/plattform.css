@@ -1,0 +1,228 @@
+@import url(schriften.css);
+:root{--pine-black:#0B1611;--pine:#1F342D;--pine-lift:#2C4539;--cream:#FBF1E0;--orange:#D99129;--orange-lt:#F0B860;
+--gut:#6fbf8a;--schlecht:#e0765e;--linie:rgba(251,241,224,.14);--leise:rgba(251,241,224,.62)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pine-black);color:var(--cream);font:300 16px/1.55 Barlow,system-ui,sans-serif}
+a{color:var(--orange-lt)}
+button,input,textarea{font:inherit;color:inherit}
+.kopf{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--linie)}
+.kopf img{height:26px;width:auto}
+.kopf a.marke{display:flex;align-items:center;gap:14px;text-decoration:none;transition:opacity .2s}
+.kopf a.marke:hover{opacity:.75}
+.kopf .rechts a{color:inherit}
+.kopf .wort{border-left:1px solid var(--linie);padding-left:14px;color:var(--orange);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:500}
+.kopf .rechts{margin-left:auto;color:var(--leise);font-size:.9rem}
+.knopf{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid var(--orange);background:var(--orange);color:var(--pine-black);font-weight:500;cursor:pointer}
+.knopf:hover{background:var(--orange-lt);border-color:var(--orange-lt)}
+.knopf.zweit{background:transparent;color:var(--cream);border-color:var(--linie)}
+.knopf.zweit:hover{border-color:var(--orange)}
+.knopf:disabled{opacity:.4;cursor:not-allowed}
+.feld{width:100%;padding:11px 14px;background:var(--pine);border:1px solid var(--linie);border-radius:10px}
+.feld:focus{outline:2px solid var(--orange);outline-offset:1px}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .5em;text-transform:uppercase;letter-spacing:.01em}
+.kicker{color:var(--orange);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:500;margin-bottom:8px}
+.karte{background:var(--pine);border:1px solid var(--linie);border-radius:16px;padding:20px}
+.leise{color:var(--leise)}
+.klein{font-size:.85rem}
+.hinweis{border-left:3px solid var(--orange);padding:8px 12px;background:rgba(217,145,41,.08);border-radius:0 8px 8px 0;font-size:.9rem}
+
+/* ---- Kopfzeile mit Navigation ---- */
+.kopf nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.9rem}
+.kopf nav a{color:var(--leise);text-decoration:none}
+.kopf nav a:hover{color:var(--cream)}
+@media (max-width:560px){.kopf{gap:10px;flex-wrap:wrap}.kopf .wort{letter-spacing:.18em;padding-left:10px}.kopf nav{gap:12px}.kopf nav #wer{display:none}}
+.kopf nav button{background:none;border:0;color:var(--leise);cursor:pointer;padding:0}
+/* ---- Lernseite: Raster ---- */
+.raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:24px;padding:24px clamp(16px,4vw,48px);align-items:start}
+@media (max-width:980px){.raster{grid-template-columns:1fr}}
+.zurueck{color:var(--leise);text-decoration:none;font-size:.9rem;display:inline-block;margin-bottom:10px}
+.zurueck:hover{color:var(--cream)}
+/* ---- Fragen ---- */
+.frage h3{font-size:1.15rem;text-transform:none;font-weight:500;line-height:1.35}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linie);border-radius:10px;margin:8px 0;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--orange)}
+.opt.richtig{border-color:var(--gut);background:rgba(111,191,138,.08)}
+.opt.falsch{border-color:var(--schlecht);background:rgba(224,118,94,.08)}
+.begr{font-size:.88rem;color:var(--leise);margin-top:4px;display:none}
+.zeige .begr{display:block}
+.urteil{font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin:10px 0}
+.urteil.ok{color:var(--gut)}.urteil.nein{color:var(--schlecht)}
+/* ---- Chat ---- */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 120px);min-height:520px;position:sticky;top:16px}
+.verlauf{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.bl{flex-shrink:0;max-width:92%;padding:10px 13px;border-radius:14px;font-size:.93rem}
+.bl.ich{align-self:flex-end;background:var(--pine-lift)}
+.bl.bot{align-self:flex-start;background:var(--pine);border:1px solid var(--linie)}
+.bl blockquote{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--orange);background:rgba(0,0,0,.18);border-radius:0 8px 8px 0;font-size:.88rem}
+.bl .qu{font-size:.75rem;color:var(--orange-lt);text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.bl .knopf{min-height:32px;padding:5px 12px;font-size:.85rem;margin-top:8px}
+.eingabe{display:flex;gap:8px}
+.eingabe textarea{resize:none;height:46px}
+.tickets{margin-top:12px;font-size:.88rem;max-height:30vh;overflow:auto}
+.ticket{border-top:1px solid var(--linie);padding:8px 0}
+.ticket .st{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--orange)}
+.balken{height:6px;background:var(--pine-black);border-radius:3px;overflow:hidden}
+.balken i{display:block;height:100%;background:var(--orange)}
+
+/* hidden muss gegen display:flex/inline-flex gewinnen */
+[hidden]{display:none!important}
+
+/* ---- Bildflächen: Kopfbereich mit Foto ---- */
+.held{position:relative;overflow:hidden;border-radius:18px;min-height:clamp(200px,30vh,320px);display:flex;align-items:flex-end;padding:clamp(18px,3vw,34px);margin-bottom:18px;background:var(--pine)}
+.held>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:0}
+.held::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,22,17,.15) 0%,rgba(11,22,17,.55) 45%,rgba(11,22,17,.94) 100%),linear-gradient(90deg,rgba(11,22,17,.7),rgba(11,22,17,0) 70%)}
+.held>.inhalt{position:relative;z-index:2;max-width:70ch}
+.held h1{margin-bottom:.2em}
+.held .zurueck{position:absolute;top:clamp(14px,2vw,22px);left:clamp(18px,3vw,34px);z-index:2;margin:0;background:rgba(11,22,17,.55);padding:4px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* ---- Einheiten-Karten mit Titelbild und Hover ---- */
+.einheit{position:relative;padding:0!important;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.einheit .cover{position:relative;aspect-ratio:16/9;overflow:hidden}
+.einheit .cover img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.einheit .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,17,0) 40%,rgba(31,52,45,1) 100%)}
+.einheit .cover .nr{position:absolute;left:18px;bottom:6px;z-index:1;font-size:2.6rem;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.einheit .cover .status{position:absolute;right:14px;top:14px;z-index:1;background:rgba(11,22,17,.7);backdrop-filter:blur(6px)}
+.einheit .text{padding:4px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.einheit:hover,.einheit:focus-within{transform:translateY(-8px);box-shadow:0 22px 44px -18px rgba(0,0,0,.7),0 0 0 1px rgba(217,145,41,.35);border-color:rgba(217,145,41,.5)}
+.einheit:hover .cover img,.einheit:focus-within .cover img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.einheit,.einheit .cover img{transition:box-shadow .2s}.einheit:hover,.einheit:focus-within{transform:none}.einheit:hover .cover img{transform:none}}
+
+.qu.warnung{color:var(--schlecht)}
+.bl .qu.links{display:flex;gap:12px;text-transform:none;letter-spacing:0}
+.bl .qu.links a{color:var(--orange);text-decoration:underline}
+.bl .ki-antwort{line-height:1.55}
+.bl sup.fn{color:var(--orange);font-size:.7em;margin-left:1px}
+.bl .fussnote{margin-top:8px;border-top:1px solid var(--linie);padding-top:6px}
+.bl .fussnote blockquote{font-size:.85rem}
+.rueckmeldung{border-left-color:var(--gut)!important}
+
+.vorschlaege{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 8px}.vorschlaege .knopf{text-align:left;white-space:normal;font-size:.85rem;padding:6px 12px}
+.begriff{all:unset;cursor:help;border-bottom:1px dotted rgba(217,145,41,.85);color:inherit}
+.begriff:hover,.begriff:focus-visible{color:#D99129;outline:none}
+.begriffkarte{position:absolute;z-index:60;background:#1f2a24;border:1px solid rgba(217,145,41,.45);border-radius:10px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:.92rem;line-height:1.45}
+.begriffkarte p{margin:6px 0}
+
+.bewertung{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.bewertung .feld{flex:1 1 180px;padding:6px 10px;font-size:.85rem}
+.daumen{all:unset;cursor:pointer;font-size:1.05rem;padding:2px 6px;border-radius:6px;border:1px solid rgba(251,241,224,.18)}.daumen:hover,.daumen:focus-visible{border-color:#D99129}
+
+.amgeraet{border-left:3px solid var(--orange,#D99129);background:rgba(217,145,41,.07);padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0}.amgeraet .links a{display:inline-block;margin:4px 10px 0 0}
+.bl .amgeraet .qu.links{flex-direction:column;gap:4px}
+
+/* ---- Bildkacheln (Kurse, Workshops, Blöcke) ---- */
+.kachel{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--pine);border:1px solid var(--linie);
+  color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;isolation:isolate}
+.kachel .foto{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--pine-lift)}
+.kachel .foto img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.01);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.92)}
+.kachel .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,17,0) 45%,rgba(11,22,17,.75) 100%);transition:opacity .4s}
+.kachel .pille{position:absolute;top:12px;left:12px;z-index:2;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;
+  background:rgba(11,22,17,.62);backdrop-filter:blur(8px);border:1px solid rgba(251,241,224,.18)}
+.kachel .pille.aktiv{background:var(--orange);color:var(--pine-black);border-color:var(--orange)}
+.kachel .pille.prio{left:auto;right:12px;color:var(--orange-lt)}
+.kachel .koerper{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.kachel h2,.kachel h3{font-size:1.15rem;margin:0;transition:color .3s}
+.kachel .mehr{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--orange-lt)}
+.kachel .mehr .pfeil{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.kachel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px rgba(217,145,41,0);transition:box-shadow .35s}
+@media (hover:hover){
+  .kachel:hover{transform:translateY(-6px);box-shadow:0 22px 48px -18px rgba(0,0,0,.65);border-color:rgba(217,145,41,.55)}
+  .kachel:hover .foto img{transform:scale(1.07);filter:saturate(1.08)}
+  .kachel:hover h2,.kachel:hover h3{color:var(--orange-lt)}
+  .kachel:hover .mehr .pfeil{transform:translateX(5px)}
+  .kachel:hover::before{box-shadow:inset 0 0 0 1px rgba(217,145,41,.55)}
+}
+.kachel:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.kachel.breit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.kachel.breit .foto{aspect-ratio:auto;min-height:320px}
+@media (max-width:760px){.kachel.breit{grid-template-columns:1fr}.kachel.breit .foto{min-height:220px}}
+.kachelraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:18px}
+.filterleiste{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filterleiste button{all:unset;cursor:pointer;font-size:.82rem;padding:6px 14px;border-radius:999px;border:1px solid var(--linie);transition:border-color .25s,background .25s,color .25s}
+.filterleiste button:hover{border-color:var(--orange)}
+.filterleiste button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--pine-black)}
+.vormerken{all:unset;cursor:pointer;font-size:.8rem;padding:5px 12px;border-radius:999px;border:1px solid var(--linie);transition:all .25s;align-self:flex-start}
+.vormerken:hover{border-color:var(--orange)}.vormerken.an{background:rgba(217,145,41,.16);border-color:var(--orange);color:var(--orange-lt)}
+.kennzahlen{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}.kennzahlen b{display:block;font-size:1.7rem;font-weight:900;line-height:1;color:var(--cream)}
+/* sanftes Einblenden beim Scrollen */
+.einblenden{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.einblenden.da{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.einblenden{opacity:1;transform:none;transition:none}.kachel,.kachel .foto img{transition:none}.kachel:hover{transform:none}}
+.kachel a.dehnen{color:inherit;text-decoration:none}.kachel a.dehnen::after{content:"";position:absolute;inset:0;z-index:2}
+.kachel a.dehnen:focus-visible{outline:none}.kachel:has(a.dehnen:focus-visible){outline:2px solid var(--orange);outline-offset:3px}
+.kachel .vormerken{position:relative;z-index:4}
+.kachel .kicker{margin-bottom:0}
+/* Hover auch für die Lerneinheiten-Karten */
+.karte.einheit{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.karte.einheit .cover img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.karte.einheit:hover{transform:translateY(-5px);box-shadow:0 22px 48px -18px rgba(0,0,0,.65);border-color:rgba(217,145,41,.5)}
+  .karte.einheit:hover .cover img{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.karte.einheit,.karte.einheit .cover img{transition:none}.karte.einheit:hover{transform:none}}
+
+/* ---- Kursraum-Leiste ---- */
+.kursleiste{position:sticky;top:0;z-index:40;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px clamp(16px,4vw,48px);
+  background:rgba(11,22,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kursleiste .kurstitel{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-right:10px;font-weight:500}
+.kursleiste a{color:var(--leise);text-decoration:none;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.kursleiste a:hover{color:var(--cream);border-color:var(--linie)}
+.kursleiste a[aria-current="page"]{color:var(--pine-black);background:var(--orange);border-color:var(--orange)}
+/* Mobil: Reiter umbrechen statt abschneiden (vorher lief „Lernpfad“ aus dem Bild) */
+@media (max-width:560px){.kursleiste{gap:4px 2px;flex-wrap:wrap;position:static}.kursleiste .kurstitel{display:none}.kursleiste a{white-space:nowrap;padding:5px 10px;font-size:.86rem}}
+
+.evi{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--linie);vertical-align:1px}
+.evi.gruen{border-color:rgba(111,191,138,.6);color:var(--gut)}.evi.gelb{border-color:rgba(217,145,41,.7);color:var(--orange-lt)}
+.evi.rot{border-color:rgba(224,118,94,.7);color:var(--schlecht)}.evi.neutral{color:var(--leise)}
+
+/* Übungskatalog-Raster: gleiche Hover-Sprache */
+.raster a{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;overflow:hidden}
+.raster a img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.raster a:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}.raster a:hover img{transform:scale(1.06)}}
+
+/* ================= Lernerlebnis-Ausbau (Branch lernen) ================= */
+/* Lange Wörter („WIEDERHOLUNGSKONTINUUM“) brechen um statt die Seite seitlich zu verbreitern */
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.held h1{font-size:clamp(1.55rem,6.4vw,3rem)}
+.held>.inhalt{min-width:0;max-width:min(70ch,100%)}
+.held{padding-top:calc(clamp(14px,2vw,22px) + 46px)} /* Platz für „← Kurs KG-Gerät“, damit Kicker und Link sich nie überlagern */
+.held .zurueck{max-width:calc(100% - 36px)}
+.raster>section,.raster>aside{min-width:0}
+
+/* Tastaturfokus deutlich sichtbar */
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.begriff:focus-visible,.daumen:focus-visible,.filterleiste button:focus-visible,.vormerken:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sprung{position:absolute;left:12px;top:-60px;z-index:200;background:var(--orange);color:var(--pine-black);padding:10px 16px;border-radius:0 0 10px 10px;font-weight:500;text-decoration:none}
+.sprung:focus{top:0}
+.nurvorleser{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#hauptinhalt:focus,main:focus,section:focus{outline:none}
+
+/* Dialoge und Meldeseiten (Sitzung abgelaufen, abgemeldet, 404) */
+.dialog{background:var(--pine);color:var(--cream);border:1px solid var(--linie);border-radius:16px;padding:24px;max-width:min(440px,calc(100vw - 32px))}
+.dialog::backdrop{background:rgba(11,22,17,.75);backdrop-filter:blur(3px)}
+.dialog h2{font-size:1.4rem}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.meldeseite{max-width:560px;margin:12vh auto;padding:0 20px}
+.meldeseite h1{font-size:clamp(1.8rem,7vw,2.6rem)}
+.hinweis.fehler{border-left-color:var(--schlecht);background:rgba(224,118,94,.08)}
+.studienlage{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--linie);color:var(--leise);margin-left:6px}
+.testmeldung:empty{display:none}
+.urteil-live:empty{display:none}
+
+/* Chat am Handy: schwebender Knopf öffnet eine Leiste */
+.chatknopf,.chatknopf-inline{display:none}
+.chatkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chatzu{display:none!important}
+@media (max-width:980px){
+  .chatknopf{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:70;
+    min-height:48px;padding:8px 16px 8px 10px;border-radius:999px;font-size:.92rem;border:1px solid var(--orange);background:var(--orange);color:var(--pine-black);font-weight:500;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+  .chatknopf::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pine-black);color:var(--orange);font-weight:900;font-size:.85rem}
+  .chat{position:fixed!important;top:0;right:0;bottom:0;width:min(440px,100vw);height:auto!important;min-height:0;z-index:80;border-radius:16px 0 0 16px;
+    transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.7,.2,1);visibility:hidden;box-shadow:-20px 0 50px -20px rgba(0,0,0,.7)}
+  .chat.offen{transform:none;visibility:visible}
+  .chatzu{display:inline-flex!important;min-height:34px;padding:4px 12px;font-size:.85rem}
+  body.chat-offen .chatknopf,body.steuer-im-bild .chatknopf{display:none}
+  .chatknopf-inline{display:inline-flex!important}
+  .raster{padding-bottom:84px}
+}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.chat{transition:none}}
+a.knopf{text-decoration:none}
+/* Silbentrennung nur bei wirklich langen Wörtern (kein „KG-GE-RÄT“) */
+h1,h2,h3{hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}
+.antworttext{margin:0 0 8px;line-height:1.6}

@@ -1,0 +1,199 @@
+/* ACADEMY-eigene Bausteine. Bewusst eine vierte Datei und kein Eingriff in
+   style.css oder pages.css: dasselbe Grundsystem liegt als Kopie in vier
+   Marken-Ordnern, die ohnehin schon auseinandergelaufen sind. Was nur die
+   ACADEMY braucht, bleibt deshalb hier und wandert nie zurueck. */
+
+/* ---------- Kursfakten ---------- */
+/* Die Zahlen, nach denen jemand zuerst sucht, bevor er einen Satz liest:
+   Umfang, Format, Praxisanteil, Plaetze. Grammatik von .pc__facts
+   uebernommen (Raster auto/1fr, Etikett in Versalien), aber in Lesegroesse,
+   weil der Block im Fliesstext steht und nicht in einer Karte. */
+.kursfakten{
+  margin:0 0 2.6em;
+  display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.6rem;
+  border-top:1px solid rgba(251,241,224,.16);
+  border-bottom:1px solid rgba(251,241,224,.16);
+  padding:1.5rem 0;
+}
+.kursfakten dt{
+  font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(251,241,224,.45);padding-top:.42em;
+}
+.kursfakten dd{
+  margin:0;font-size:calc(var(--satz) * .94);line-height:1.6;
+  font-weight:300;color:var(--cream);
+}
+.kursfakten dd strong{font-weight:500}
+
+/* ---------- Stundenplan ---------- */
+/* Im Curriculum ist das eine Tabelle mit vier Spalten. Eine Tabelle haette
+   eine Tabellen-Grammatik ins Designsystem gebracht, die es sonst nirgends
+   braucht, und auf dem Telefon vier Spalten in 390 px gequetscht. Hier
+   stattdessen Termin-Bloecke mit Zeilen: die UE-Nummer traegt die Ordnung,
+   das Kuerzel die Art, der Rest ist Text und darf umbrechen. */
+.plan{margin:0 0 2.6em}
+.plan__block{
+  border-top:1px solid rgba(251,241,224,.16);
+  padding:1.4rem 0 .4rem;
+}
+.plan__block:last-child{border-bottom:1px solid rgba(251,241,224,.16);padding-bottom:1.5rem}
+.plan__h{
+  margin:0 0 .25rem;
+  font-size:calc(var(--satz) * .94);font-weight:500;line-height:1.35;
+  color:var(--cream);
+}
+.plan__meta{
+  margin:0 0 1.1rem;
+  font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--orange);
+}
+.plan__l{margin:0;padding:0;list-style:none}
+/* Die UE-Spalte ist auf 3,1rem fest: "13–14" ist der breiteste Wert, der
+   vorkommt, und eine mitwandernde Spalte laesst die Zeilen flattern. */
+.plan__l li{
+  display:grid;grid-template-columns:3.1rem 1fr;gap:.2rem .9rem;
+  margin:0 0 .95rem;padding:0;
+}
+.plan__l li::before{content:none}
+.plan__ue{
+  font-size:.75rem;font-weight:500;letter-spacing:.04em;
+  color:rgba(251,241,224,.5);padding-top:.38em;
+  font-variant-numeric:tabular-nums;
+}
+.plan__t{
+  font-size:calc(var(--satz) * .94);line-height:1.68;
+  font-weight:300;color:rgba(251,241,224,.86);
+}
+.plan__t strong{font-weight:500;color:var(--cream)}
+/* Art der Einheit: digital, Praesenz-Theorie, praktisch. Als Marke am Satz
+   und nicht als eigene Spalte — sonst steht auf dem Telefon ein Kuerzel
+   allein in einer Zeile und der Satz faengt darunter neu an. */
+.plan__art{
+  display:inline-block;margin-right:.5rem;
+  padding:.1em .42em .14em;
+  font-size:.625rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  vertical-align:.12em;
+}
+.plan__art--p{background:var(--orange);color:var(--pine-black)}
+.plan__art--t{background:rgba(251,241,224,.14);color:rgba(251,241,224,.72)}
+
+/* ---------- Negativliste als Urteilsliste ---------- */
+/* Zwei Angaben je Zeile: der Inhalt und das Urteil. Das Urteil ist die
+   Information, nach der jemand sucht, deshalb steht es rechts und nicht in
+   Klammern hinter dem Satz. */
+.urteile{margin:0 0 2.6em;padding:0;list-style:none;border-top:1px solid rgba(251,241,224,.16)}
+.urteile li{
+  display:grid;grid-template-columns:1fr auto;gap:.3rem 1.4rem;align-items:baseline;
+  margin:0;padding:.85rem 0;
+  border-bottom:1px solid rgba(251,241,224,.1);
+  font-size:calc(var(--satz) * .94);line-height:1.5;
+}
+.urteile li::before{content:none}
+.urteile b{font-weight:300;color:rgba(251,241,224,.86)}
+.urteile i{
+  font-style:normal;text-align:right;
+  font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--orange-lt);
+}
+
+/* Hochformat im Fließtext. .bild setzt die Breite auf 100 % der Lesespalte —
+   bei einem 3:4-Porträt sind das über 800 px Höhe, und der Absatz darunter
+   ist aus dem Blick. Die Spalte bleibt, das Bild wird schmaler. */
+.bild--hoch img{max-width:380px}
+.bild--hoch figcaption{max-width:380px}
+
+/* Vier Kurse in einem auf acht Karten gerechneten Raster.
+
+   `pages.css` setzt `minmax(min(22rem,100%),1fr)`. Gemessen (15.10.2026) ergibt
+   das bei 1440 px drei Spalten à 374 px — bei vier Karten also 3 + 1, mit zwei
+   leeren Plätzen neben der letzten. Auf der Praxisseite stimmt die Rechnung
+   (dort liegen acht Karten, 3+3+2); hier nicht. Deshalb die Korrektur in der
+   Markendatei und nicht im gemeinsamen `pages.css` — sonst kippt sie die
+   Leistungsübersicht der Praxis gleich mit um.
+
+   26rem statt 22rem ist die kleinste Zahl, die bei 1440 und 1280 auf zwei
+   Spalten führt; darunter (ab 1100 abwärts) ändert sich nichts, dort lag das
+   Raster schon richtig. Vier Karten stehen damit immer als 2x2. */
+.lkarten{grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr))}
+
+/* Das Urteil zu einem einzelnen Inhalt. Dieselbe Linke-Kante-Grammatik wie
+   .pull und .bald, aber mit Etikett: in der Negativliste folgen dreizehn
+   dieser Blöcke aufeinander, und ohne das Wort "Urteil" liest sich der Block
+   wie ein hervorgehobenes Zitat aus dem Absatz darüber. */
+.urteil{
+  margin:0 0 1.7em;
+  display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem;align-items:baseline;
+  border-left:2px solid var(--orange);padding:.15rem 0 .15rem 1.3rem;
+}
+.urteil__l{
+  font-size:.625rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);padding-top:.46em;
+}
+.urteil__t{
+  margin:0;font-size:calc(var(--satz) * .98);line-height:1.55;
+  font-weight:500;color:var(--cream);
+}
+
+/* In der Schlussübersicht trägt die Inhaltsspalte den Sprung zum Abschnitt.
+   Die Unterlinie bleibt matt: zweiundzwanzig orange Links in Folge wären ein
+   Gitter und keine Liste. */
+.urteile b a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px solid rgba(251,241,224,.22);
+}
+@media (hover:hover){
+  .urteile b a:hover{border-bottom-color:var(--orange)}
+}
+
+@media (max-width:560px){
+  .urteil{grid-template-columns:1fr;gap:.25rem;padding-left:1.1rem}
+  .urteil__l{padding-top:0}
+  .kursfakten{grid-template-columns:1fr;gap:.2rem}
+  .kursfakten dt{padding-top:.9rem}
+  .plan__l li{grid-template-columns:1fr;gap:.1rem}
+  .plan__ue{padding-top:0}
+  .urteile li{grid-template-columns:1fr}
+  .urteile i{text-align:left;padding-top:.15rem}
+}
+
+
+/* ---------- Filmstreifen „So läuft der Kurs“ (Kursseite KG-Gerät) ----------
+   Ohne JavaScript: Liste aus Bild und Text, für Suchmaschinen und KI-Sammler vollständig lesbar.
+   Mit JavaScript (.film--an): eine Bühne, Folie für Folie, mit Fortschrittsbalken. */
+.film{margin:2.4em 0}
+.film__folien{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.film__folie{position:relative;border-radius:16px;overflow:hidden;background:#0B1611;color:#FBF1E0}
+.film__folie img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.film__text{padding:18px 20px 22px}
+.film__kick{color:#D99129;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:500;margin:0}
+.film h3{font-weight:900;text-transform:uppercase;line-height:.95;margin:.3em 0 .35em;font-size:clamp(1.6rem,4vw,2.6rem);color:#FBF1E0}
+.film__text p{margin:0 0 10px}
+.film__fakt{display:inline-block;border:1px solid rgba(251,241,224,.35);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.film--an .film__buehne{position:relative;height:min(74svh,640px);min-height:500px;border-radius:18px;overflow:hidden;background:#0B1611;touch-action:pan-y;isolation:isolate}
+.film--an .film__folien{display:block;position:absolute;inset:0}
+.film--an .film__folie{position:absolute;inset:0;border-radius:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
+.film--an .film__folie.an{opacity:1;visibility:visible;transition:opacity 1s ease}
+.film--an .film__folie img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center 30%;transform:scale(1.1);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.film--an .film__folie.an img{transform:scale(1)}
+.film--an .film__folie::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,17,.5) 0%,rgba(11,22,17,0) 22%,rgba(11,22,17,.25) 46%,rgba(11,22,17,.95) 100%)}
+.film--an .film__text{position:absolute;z-index:2;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);bottom:clamp(22px,4vh,40px);padding:0;max-width:640px}
+.film--an .film__text>*{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.film--an .film__folie.an .film__text>*{opacity:1;transform:none;transition-delay:.25s}
+.film--an .film__folie.an .film__text>*:nth-child(2){transition-delay:.33s}
+.film--an .film__folie.an .film__text>*:nth-child(3){transition-delay:.41s}
+.film--an .film__folie.an .film__text>*:nth-child(4){transition-delay:.49s}
+.film--an .film__fakt{background:rgba(11,22,17,.35);backdrop-filter:blur(6px)}
+.film__balken{position:absolute;z-index:3;top:14px;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);display:flex;gap:6px}
+.film__balken i{flex:1;height:3px;border-radius:2px;background:rgba(251,241,224,.28);overflow:hidden}
+.film__balken i b{display:block;height:100%;width:0;background:#FBF1E0;transition:width .9s ease}
+.film__balken i.fertig b,.film__balken i.jetzt b{width:100%}
+.film__nr{position:absolute;z-index:3;right:clamp(18px,3vw,36px);top:34px;font-weight:900;font-size:clamp(2.4rem,5vw,4rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(251,241,224,.6)}
+.film__tipp{position:absolute;z-index:2;top:0;bottom:0;width:30%;background:none;border:0;padding:0}
+.film__tipp--l{left:0;cursor:w-resize}.film__tipp--r{right:0;cursor:e-resize}
+.film__steuer{position:absolute;z-index:4;right:clamp(18px,3vw,36px);bottom:clamp(22px,4vh,40px);display:flex;gap:8px}
+.film__steuer button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,241,224,.4);background:rgba(11,22,17,.4);backdrop-filter:blur(6px);color:#FBF1E0;font-size:1.05rem;cursor:pointer}
+.film__steuer button:hover{border-color:#D99129;color:#F0B860}
+.film__steuer button:disabled{opacity:.35;cursor:default}
+@media (min-width:701px){.film--an .film__text{right:calc(clamp(18px,3vw,36px) + 112px)}}
+@media (max-width:700px){.film--an .film__buehne{height:78svh;min-height:520px;border-radius:14px}.film__steuer{display:none}.film--an .film__text{right:18px}}
+@media (prefers-reduced-motion:reduce){.film--an .film__folie img{transition:none;transform:none}.film--an .film__text>*{transition:none}}
