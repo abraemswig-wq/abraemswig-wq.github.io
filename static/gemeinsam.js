@@ -125,13 +125,13 @@ function chatStarten(einheit, stelle){
     z.append(hoch,runter); b.append(z) };
   const weiter=(b,frage,text)=>{ const k=el('button','knopf zweit',text||'An die Fachlehrkraft weiterleiten'); b.append(k);
     k.onclick=async()=>{ k.disabled=true; const r=await post('/api/ticket',{frage,einheit,position:stelle()});
-      blase('bot').textContent='Weitergeleitet als Frage #'+r.id+'. '+r.an+' bekommt eine E-Mail; die Antwort erscheint unten unter „Meine Fragen“ und kommt auch per Mail.'; tickets() } };
+      blase('bot').textContent='In der Vorschau wird nichts weitergeleitet und nichts verschickt.'; tickets() } };
   $('#cf').onsubmit=async ev=>{ ev.preventDefault(); const frage=$('#ct').value.trim(); if(frage.length<3) return; $('#ct').value='';
     blase('ich').textContent=frage; const b=blase('bot'); b.textContent='…';
     const r=await post('/api/chat',{frage,einheit,folie:window.AKTUELLE_FOLIE||null,vorher:LETZTE_FRAGE}); b.textContent=''; LETZTE_FRAGE=frage;
     if(r.bezug) b.append(el('div','leise klein','Verstanden als Anschluss an: „'+r.bezug+'“'));
     if(r.art==='beleg' && (r.modus==='claude'||r.modus==='bibliothek') && r.segmente){
-      const a=el('div','ki-antwort'); r.segmente.forEach(sg=>{ a.append(document.createTextNode(ohneMarkdown(sg.text))); sg.fn.forEach(n=>{const x=el('sup','fn','['+n+']'); a.append(x)}) }); b.append(a);
+      const a=el('div','ki-antwort'); r.segmente.forEach(sg=>{ a.append(document.createTextNode(ohneMarkdown(sg.text).trimEnd())); sg.fn.forEach(n=>{const x=el('sup','fn','['+n+']'); a.append(x)}); a.append(' ') }); b.append(a);
       b.append(el('div','leise klein', r.modus==='bibliothek'
         ? (r.typ==='lehrkraft' ? 'Antwort der Fachlehrkraft'+(r.geprueft_von?' ('+r.geprueft_von+')':'')+' — zu einer Frage, die schon einmal gestellt wurde. Passt sie nicht, leiten Sie bitte weiter.'
           : r.typ==='lexikon' ? (r.status==='freigegeben'?'Allgemeine Begriffserklärung aus dem Fachlexikon — nicht aus dem Kursskript, von der Fachlehrkraft freigegeben'+(r.geprueft_von?' ('+r.geprueft_von+(r.freigabe_art?', '+r.freigabe_art:'')+')':'')+'. Sätze mit Fußnote geben wieder, was der Kurs dazu sagt.':'ENTWURF aus dem Fachlexikon — noch nicht von der Fachlehrkraft geprüft.')
